@@ -560,6 +560,13 @@ class MainWindow(tk.Tk):
         if hasattr(self, 'tool_tip') and self.tool_tip:
             self.tool_tip.bind_widget(button_cancel, balloonmsg="Cancel and close (Alt+C or Esc)")
 
+        self.bind("<Alt-s>", lambda event: self.on_ok())
+        self.bind("<Alt-S>", lambda event: self.on_ok())
+        self.bind("<Alt-c>", lambda event: self.on_cancel())
+        self.bind("<Alt-C>", lambda event: self.on_cancel())
+        self.bind("<Escape>", lambda event: self.on_cancel())
+        self.protocol("WM_DELETE_WINDOW", self.on_cancel)
+
     def on_ok(self):
         for key, item in self.config_key_entry_map.items():
 
